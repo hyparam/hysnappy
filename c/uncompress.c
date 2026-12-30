@@ -441,7 +441,7 @@ static void decompress_all_tags(struct snappy_decompressor *d, struct writer *wr
 /**
  * Uncompress a snappy compressed buffer. Return 0 on success.
  */
-int uncompress(const char *compressed, size_t compressed_length, char *uncompressed) {
+int uncompress(const char *compressed, size_t compressed_length, char *uncompressed, size_t expected_length) {
 	struct source input = {
 		.ptr = compressed,
 		.left = compressed_length
@@ -458,6 +458,8 @@ int uncompress(const char *compressed, size_t compressed_length, char *uncompres
 	uint32_t uncompressed_length = 0;
 	if (!read_uncompressed_length(&decompressor, &uncompressed_length))
 		return -1; // invalid uncompressed length
+	if (uncompressed_length != expected_length)
+		return -4; // length does not match caller
 
 	// Set limit for output
 	output.op_limit = output.op + uncompressed_length;

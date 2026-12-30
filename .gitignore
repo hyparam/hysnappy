@@ -7,3 +7,4 @@ package-lock.json
 main
 main.dSYM
 *.tgz
+.DS_Store
