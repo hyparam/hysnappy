@@ -90,6 +90,16 @@ Run `make` to build from source. The build process consists of:
 
 By keeping wasm files under 4kb, we can include it directly in the javascript files and load the WASM blob synchronously, which is faster than loading a separate `.wasm` file. [[web.dev]](https://web.dev/articles/loading-wasm)
 
+### Cloudflare Workers
+
+Import from `hysnappy` as usual. Wrangler selects the `workerd` export, which imports
+both Wasm modules statically and instantiates them synchronously. No custom loader
+or runtime compilation is required. Node.js and browsers keep the inline Wasm path.
+
+When packing from source, run `npm pack` with lifecycle scripts enabled. The
+`prepack` script extracts the two modules from the embedded bytes, so packing
+the checked-in JavaScript does not require clang.
+
 ## References
 
  - https://en.wikipedia.org/wiki/Snappy_(compression)

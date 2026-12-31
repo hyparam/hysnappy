@@ -30,8 +30,17 @@
   "type": "module",
   "types": "js/index.d.ts",
   "main": "js/index.js",
+  "exports": {
+    ".": {
+      "types": "./js/index.d.ts",
+      "workerd": "./js/workerd.js",
+      "default": "./js/index.js"
+    },
+    "./*": "./*"
+  },
   "sideEffects": false,
   "scripts": {
+    "prepack": "node scripts/wasm.js",
     "coverage": "vitest run --coverage",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",

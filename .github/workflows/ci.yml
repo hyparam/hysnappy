@@ -28,3 +28,4 @@ jobs:
       - run: make
       - run: npm i
       - run: npm test
+      - run: bash test/pack.sh
